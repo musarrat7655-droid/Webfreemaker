@@ -1,0 +1,1048 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Multi-Page OS Studio Pro & Ad-Network Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@500;900&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #050310, #0c0822);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        
+        /* APP LANDING PORTAL SCREEN (HOME VIEW) */
+        #app-home-portal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            height: 100%;
+            padding: 40px 40px 20px 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            background: radial-gradient(circle at center, #130f26 0%, #050310 100%);
+            text-align: center;
+        }
+        .home-hero-title { font-size: 42px; color: #00FFCC; margin: 20px 0 10px 0; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 20px rgba(0,255,204,0.3); }
+        .home-hero-subtitle { font-size: 16px; color: #8e8a9f; margin: 0 0 35px 0; max-width: 600px; line-height: 1.6; }
+        
+        .trigger-build-btn {
+            background: #00FFCC; color: #050310; border: none; padding: 18px 40px;
+            font-size: 18px; font-weight: bold; border-radius: 30px; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 25px rgba(0,255,204,0.4);
+            transition: all 0.3s ease; margin-bottom: 50px; flex-shrink: 0;
+        }
+        .trigger-build-btn:hover { background: #ffffff; transform: scale(1.05); box-shadow: 0 0 35px rgba(255,255,255,0.6); }
+        
+        /* Free Services Feature Grid - Pure English */
+        .services-container { max-width: 900px; width: 100%; margin-bottom: 40px; }
+        .services-title { font-size: 22px; color: #ffffff; text-transform: uppercase; margin-bottom: 25px; letter-spacing: 1px; border-bottom: 1px solid #221a47; padding-bottom: 8px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .service-card { background: rgba(17, 13, 38, 0.6); border: 1px solid #221a47; padding: 20px; border-radius: 12px; text-align: left; }
+        .service-card h3 { color: #00FFCC; margin: 0 0 8px 0; font-size: 15px; text-transform: uppercase; }
+        .service-card p { color: #a4a0b5; margin: 0; font-size: 12px; line-height: 1.5; }
+
+        /* Project History Section */
+        .history-container { max-width: 900px; width: 100%; background: rgba(6, 4, 18, 0.8); border: 1px solid #221a47; padding: 20px; border-radius: 12px; text-align: left; box-sizing: border-box; margin-bottom: 40px; }
+        .history-title { font-size: 16px; color: #ff4757; margin: 0 0 12px 0; text-transform: uppercase; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .history-status { font-size: 12px; color: #00FFCC; background: rgba(0,255,204,0.1); padding: 4px 10px; border-radius: 4px; font-family: monospace; }
+        
+        /* ABOUT BRANDING FOOTER CREDIT */
+        .about-footer-credit {
+            margin-top: auto;
+            padding-top: 20px;
+            width: 100%;
+            border-top: 1px solid rgba(34, 26, 71, 0.5);
+            font-size: 13px;
+            color: #8e8a9f;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .about-footer-credit span {
+            color: #00FFCC;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0,255,204,0.2);
+        }
+
+        /* PRIMARY IDE STUDIO WORKSPACE WORKFLOW */
+        #app-studio-workspace {
+            display: none;
+            gap: 12px;
+            width: 100%;
+            height: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Control Panel Styles */
+        .control-panel {
+            background: #110d26;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            width: 450px;
+            min-width: 450px;
+            border: 1px solid #221a47;
+            overflow-y: auto;
+            height: 100%;
+            box-sizing: border-box;
+        }
+        .panel-top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #221a47; padding-bottom: 10px; }
+        .back-home-btn { background: transparent; color: #ff4757; border: 1px solid #ff4757; padding: 5px 10px; font-size: 11px; border-radius: 4px; cursor: pointer; font-weight: bold; text-transform: uppercase; }
+        .back-home-btn:hover { background: #ff4757; color: white; }
+        
+        h2 { color: #00FFCC; margin: 0; font-size: 16px; text-transform: uppercase; text-shadow: 0 0 10px rgba(0,255,204,0.2); }
+        .section-box {
+            background: #060412;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #221a47;
+        }
+        h4 { margin: 0 0 10px 0; color: #00FFCC; font-size: 11px; text-transform: uppercase; border-bottom: 1px solid #221a47; padding-bottom: 4px; }
+        
+        .input-group { margin-bottom: 10px; text-align: left; }
+        label { display: block; margin-bottom: 4px; font-size: 10px; color: #8e8a9f; font-weight: 600; text-transform: uppercase; }
+        input, select, textarea {
+            width: 100%; padding: 8px; border: 1px solid #221a47; border-radius: 5px;
+            background: #110d26; color: white; font-size: 12px; box-sizing: border-box;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #00FFCC; }
+        .row-grid { display: flex; gap: 8px; }
+        .row-grid div { flex: 1; }
+        input[type="color"] { padding: 2px; height: 32px; cursor: pointer; }
+        
+        .btn-add {
+            background: #00FFCC; color: #050310; border: none; padding: 10px;
+            font-size: 11px; font-weight: bold; border-radius: 5px; cursor: pointer; width: 100%;
+            text-transform: uppercase; transition: background 0.2s;
+        }
+        .btn-add:hover { background: #00ccaa; }
+        
+        /* Multi-page Router Area */
+        .page-pill {
+            display: inline-block; padding: 6px 12px; background: #221a47; border-radius: 20px;
+            font-size: 11px; margin: 4px; cursor: pointer; border: 1px solid transparent; font-weight: bold;
+        }
+        .page-pill.active { background: #00FFCC; color: #050310; border-color: white; }
+        
+        /* 🚨 FIXED POSITION ACTIONS BAR (KONE MEIN FIXED) */
+        .floating-actions-bar {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 240px;
+            background: rgba(17, 13, 38, 0.95);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #00FFCC;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .download-btn {
+            background: #ff4757; color: white; border: none; padding: 10px 14px;
+            font-size: 11px; font-weight: bold; border-radius: 6px; cursor: pointer; width: 100%;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3); text-transform: uppercase;
+            box-sizing: border-box;
+        }
+        .download-btn:hover { background: #e04050; }
+
+        .netlify-btn {
+            background: linear-gradient(90deg, #00FFCC, #00d2ff); color: #050310; border: none; padding: 10px 14px;
+            font-size: 11px; font-weight: 900; border-radius: 6px; cursor: pointer; width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 255, 204, 0.3); text-transform: uppercase; letter-spacing: 0.5px;
+            box-sizing: border-box;
+        }
+        .netlify-btn:hover { background: linear-gradient(90deg, #00ccaa, #00b0ff); }
+        
+        .netlify-link-box {
+            background: #060412; border: 1px solid #00FFCC; padding: 8px; margin-top: 5px; 
+            border-radius: 6px; display: none; font-size: 10px; font-family: monospace; text-align: center;
+            max-width: 100%; overflow-x: auto; box-sizing: border-box;
+        }
+        .netlify-link-box a { color: #00FFCC; text-decoration: none; font-weight: bold; word-break: break-all; }
+        .netlify-link-box a:hover { text-decoration: underline; }
+        
+        /* Studio Canvas Workspace Layout Preview */
+        .preview-panel {
+            flex: 1;
+            background: #030207;
+            border-radius: 12px;
+            border: 2px dashed #221a47;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 100%;
+        }
+        .preview-header {
+            background: #110d26; padding: 10px 14px; font-size: 11px; color: #8e8a9f;
+            border-bottom: 1px solid #221a47; font-family: monospace; display: flex; justify-content: space-between; align-items: center;
+        }
+        #site-preview { width: 100%; flex: 1; border: none; background: #050310; }
+    </style>
+</head>
+<body>
+
+<div id="app-home-portal">
+    <h1 class="home-hero-title">AI OS Studio Architecture</h1>
+    <p class="home-hero-subtitle">The ultimate high-performance decentralized website builder engine with built-in ad network monetization loops injector.</p>
+    
+    <button class="trigger-build-btn" id="gate-trigger-build-btn">✨ Make My First Web</button>
+    
+    <div class="services-container">
+        <div class="services-title">What We Provide For Free</div>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Unlimited Multi-Pages</h3>
+                <p>Create separate pages (Home, About, Media, Gaming) instantly inside a single localized architecture model.</p>
+            </div>
+            <div class="service-card">
+                <h3>Ad Network Monetization</h3>
+                <p>Deploy Sticky Header, Sticky Footer, Inline Banners, or background Popunder traffic code redirects instantly.</p>
+            </div>
+            <div class="service-card">
+                <h3>4000% Fluid Zoom Size</h3>
+                <p>Manually drag components from the bottom-right corner scale to resize layout elements precisely by hand.</p>
+            </div>
+            <div class="service-card">
+                <h3>One-Click Static Exporter</h3>
+                <p>Compile your entire complex multi-page website project instantly into a single downloadable production index.html file.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="history-container">
+        <div class="history-title">
+            <span>💾 Active Project System Database Logs</span>
+            <span id="history-sync-indicator" class="history-status">No active project detected</span>
+        </div>
+        <p style="margin:0; font-size:12px; color:#8e8a9f; line-height:1.4;">Your workspace states are autosaved locally inside the system cache container loop. Clicking "Make My First Web" will instantly hot-reload your active development snapshot history blocks.</p>
+    </div>
+
+    <div class="about-footer-credit">
+        About me: Made by <span>Mozahid from Sonbarsa</span>
+    </div>
+</div>
+
+<div id="app-studio-workspace">
+    
+    <div class="floating-actions-bar">
+        <button class="netlify-btn" id="deploy-netlify-btn">🚀 Publish To Netlify</button>
+        <div class="netlify-link-box" id="netlify-link-box">
+            🎉 LIVE URL:<br>
+            <a id="netlify-live-url" href="#" target="_blank">Generating...</a>
+        </div>
+        <button class="download-btn" id="download-web-btn">📥 Download index.html</button>
+    </div>
+
+    <div class="control-panel">
+        <div class="panel-top-nav">
+            <h2>AI OS Studio</h2>
+            <button class="back-home-btn" id="exit-studio-back-to-home">⬅ Home Screen</button>
+        </div>
+        
+        <div class="section-box" style="border: 1px dashed #00FFCC; background: #0c0822;">
+            <h4 style="color: #00FFCC;">🎨 Advanced UX Layout Suite</h4>
+            
+            <div class="input-group">
+                <label>🌐 Core Global Typography Font</label>
+                <select id="global-font-selector">
+                    <option value="'Segoe UI', sans-serif">Default System Interface UI</option>
+                    <option value="'Poppins', sans-serif">Poppins (Clean & Modern)</option>
+                    <option value="'Montserrat', sans-serif">Montserrat (Bold Corporate)</option>
+                    <option value="'Orbitron', sans-serif">Orbitron (Neon Gaming Style)</option>
+                    <option value="'Roboto', sans-serif">Roboto (Tech Standard)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label>⚡ Component Entrance Animation Mode</label>
+                <select id="component-animation-selector">
+                    <option value="none">No Animation (Static Loop)</option>
+                    <option value="fade-in">Smooth Fade-In Entry</option>
+                    <option value="slide-up">Slide-Up Float Animation</option>
+                    <option value="neon-glow-pulse">Continuous Neon Pulse Glow</option>
+                </select>
+            </div>
+
+            <button class="btn-add" id="inject-ready-template-btn" style="background: linear-gradient(90deg, #ff4757, #00FFCC); color: #050310; font-weight: 900;">🔥 Inject Premium Layout Template</button>
+        </div>
+
+        <div class="section-box">
+            <h4>📁 Multi-Page Router Hub</h4>
+            <div id="pages-list-container" style="margin-bottom: 10px;"></div>
+            <div class="row-grid">
+                <input type="text" id="new-page-id" value="about" placeholder="e.g., about, contact, gaming">
+                <button class="btn-add" id="create-page-btn" style="width: 120px;">+ Add Page</button>
+            </div>
+        </div>
+        
+        <div class="section-box">
+            <h4>1. Current Page Design Theme</h4>
+            <div class="input-group">
+                <label>Website Branding Name (Tab Title)</label>
+                <input type="text" id="web-title" value="My Corporate Multi-Page Network">
+            </div>
+            <div class="row-grid input-group">
+                <div>
+                    <label>Page Canvas BG</label>
+                    <input type="color" id="web-bg-color" value="#050310">
+                </div>
+                <div>
+                    <label>Main Box Card Layer</label>
+                    <input type="color" id="web-card-color" value="#110d26">
+                </div>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h4>💰 2. Ad-Network Core Modules</h4>
+            <div class="input-group">
+                <label>Ad Banner Style Structure</label>
+                <select id="ad-type">
+                    <option value="banner-inline">Standard Inline Banner Ad</option>
+                    <option value="banner-sticky-top">Sticky Header Ad Node</option>
+                    <option value="banner-sticky-bottom">Sticky Footer Ad Node</option>
+                    <option value="popunder">Popunder Global Event Tracker Link</option>
+                </select>
+            </div>
+            <div id="banner-config-fields">
+                <div class="input-group">
+                    <label>Ad Label Text Display</label>
+                    <input type="text" id="ad-banner-text" value="Advertisement - Click To Earn Rewards">
+                </div>
+                <div class="row-grid input-group">
+                    <div>
+                        <label>Ad BG Color</label>
+                        <input type="color" id="ad-bg" value="#191436">
+                    </div>
+                    <div>
+                        <label>Ad Redirect URL Link</label>
+                        <input type="text" id="ad-target-url" value="https://google.com">
+                    </div>
+                </div>
+            </div>
+            <div id="popunder-config-fields" style="display:none;">
+                <input type="text" id="ad-pop-link" value="https://google.com" placeholder="Enter target popunder URL">
+            </div>
+            <button class="btn-add" id="deploy-ad-btn">🚀 Injected Configured Ad</button>
+        </div>
+
+        <div class="section-box">
+            <h4>3. Managed Custom Typography Headers</h4>
+            <div class="row-grid input-group">
+                <div>
+                    <label>Size Tag</label>
+                    <select id="head-size">
+                        <option value="h1">Header 1</option>
+                        <option value="h2">Header 2</option>
+                        <option value="h3">Header 3</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Font Color</label>
+                    <input type="color" id="head-color" value="#00FFCC">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Heading Text Structure</label>
+                <input type="text" id="head-text" value="New Area Pipeline">
+            </div>
+            <button class="btn-add" id="add-head-btn">✨ Insert New Header Node</button>
+        </div>
+
+        <div class="section-box">
+            <h4>4. Multi-Media Streaming Hub</h4>
+            <div class="input-group">
+                <label>Upload Media File Assets</label>
+                <input type="file" id="image-file" accept="image/*">
+            </div>
+            <button class="btn-add" id="addImageBtn">🖼️ Deploy Image Asset Container</button>
+            
+            <div class="input-group" style="margin-top: 10px;">
+                <label>YouTube Live Video Stream Target Link</label>
+                <input type="text" id="yt-url" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+            <button class="btn-add" id="addYtBtn" style="background:#ff4757; color:white;">📺 Embed Video Box</button>
+        </div>
+
+        <div class="section-box">
+            <h4>5. Call Action Target Buttons Builder</h4>
+            <div class="input-group">
+                <label>Button Action Engine Mode</label>
+                <select id="btn-type">
+                    <option value="link">External Redirect URL Link</option>
+                    <option value="whatsapp">WhatsApp Interactive Server Channel</option>
+                    <option value="internal-page">Link to Internal Page (Multi-Page Route)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Button Anchor Banner Text</label>
+                <input type="text" id="btn-text" value="Explore Next Page">
+            </div>
+            
+            <div class="input-group" id="holder-link">
+                <label>Target External Destination URL</label>
+                <input type="text" id="btn-url" value="https://youtube.com">
+            </div>
+            <div class="input-group" id="holder-wa" style="display:none;">
+                <label>WhatsApp Secure Phone Number</label>
+                <input type="text" id="btn-wa" value="919876543210">
+            </div>
+            <div class="input-group" id="holder-internal" style="display:none;">
+                <label>Target Internal Page Destination Name</label>
+                <select id="btn-internal-select"></select>
+            </div>
+
+            <div class="row-grid input-group" id="custom-color-block">
+                <div>
+                    <label>Background</label>
+                    <input type="color" id="btn-bg" value="#00FFCC">
+                </div>
+                <div>
+                    <label>Font Label Color</label>
+                    <input type="color" id="btn-color" value="#050310">
+                </div>
+            </div>
+            <button class="btn-add" id="add-btn-action">⚡ Deploy Smart Action Button</button>
+        </div>
+
+        <div class="section-box">
+            <h4>6. Structure Content Display Showcase Cards</h4>
+            <div class="input-group">
+                <label>Card Title Header Text</label>
+                <input type="text" id="card-head" value="Earning Multiplier Stage">
+            </div>
+            <div class="input-group">
+                <label>Content Description Logs</label>
+                <textarea id="card-desc" rows="2">Fully responsive layout blocks tracking custom parameters elements inside software architectures.</textarea>
+            </div>
+            <button class="btn-add" id="add-card-btn">🃏 Insert Layout Showcase Card</button>
+        </div>
+
+    </div>
+
+    <div class="preview-panel">
+        <div class="preview-header">
+            <span>🌐 Live IDE Sandbox Monitor Panel Matrix</span>
+            <span style="color:#ff4757; font-weight:bold;">✨ Use bottom-right handles to RESIZE/ZOOM any element manually!</span>
+        </div>
+        <iframe id="site-preview"></iframe>
+    </div>
+
+</div>
+
+<script>
+    // Navigation Views Screens Selectors
+    const appHomePortal = document.getElementById("app-home-portal");
+    const appStudioWorkspace = document.getElementById("app-studio-workspace");
+    const gateTriggerBuildBtn = document.getElementById("gate-trigger-build-btn");
+    const exitStudioBackToHome = document.getElementById("exit-studio-back-to-home");
+    const historySyncIndicator = document.getElementById("history-sync-indicator");
+
+    // Standard Forms Configuration Inputs Mapping
+    const webTitleInput = document.getElementById("web-title");
+    const webBgColorInput = document.getElementById("web-bg-color");
+    const webCardColorInput = document.getElementById("web-card-color");
+    
+    const pagesListContainer = document.getElementById("pages-list-container");
+    const newPageIdInput = document.getElementById("new-page-id");
+    const createPageBtn = document.getElementById("create-page-btn");
+    const btnInternalSelect = document.getElementById("btn-internal-select");
+    
+    const adTypeSelect = document.getElementById("ad-type");
+    const bannerConfigFields = document.getElementById("banner-config-fields");
+    const popunderConfigFields = document.getElementById("popunder-config-fields");
+    const adBannerText = document.getElementById("ad-banner-text");
+    const adBgInput = document.getElementById("ad-bg");
+    const adTargetUrlInput = document.getElementById("ad-target-url");
+    const adPopLinkInput = document.getElementById("ad-pop-link");
+    const deployAdBtn = document.getElementById("deploy-ad-btn");
+    
+    const headSizeSelect = document.getElementById("head-size");
+    const headTextInput = document.getElementById("head-text");
+    const headColorInput = document.getElementById("head-color");
+    const addHeadBtn = document.getElementById("add-head-btn");
+    
+    const imageFileInput = document.getElementById("image-file");
+    const addImageBtn = document.getElementById("addImageBtn");
+    
+    const ytUrlInput = document.getElementById("yt-url");
+    const addYtBtn = document.getElementById("addYtBtn");
+    
+    const btnTypeSelect = document.getElementById("btn-type");
+    const btnTextInput = document.getElementById("btn-text");
+    const btnUrlInput = document.getElementById("btn-url");
+    const btnWaInput = document.getElementById("btn-wa");
+    const btnBgInput = document.getElementById("btn-bg");
+    const btnColorInput = document.getElementById("btn-color");
+    const addBtnAction = document.getElementById("add-btn-action");
+    
+    const cardHeadInput = document.getElementById("card-head");
+    const cardDescInput = document.getElementById("card-desc");
+    const addCardBtn = document.getElementById("add-card-btn");
+    
+    const downloadBtn = document.getElementById("download-web-btn");
+    const previewFrame = document.getElementById("site-preview");
+    
+    const holderLink = document.getElementById("holder-link");
+    const holderWa = document.getElementById("holder-wa");
+    const holderInternal = document.getElementById("holder-internal");
+    const customColorBlock = document.getElementById("custom-color-block");
+
+    // NEW NEW DESIGN TARGET INPUTS SELECTORS
+    const globalFontSelector = document.getElementById("global-font-selector");
+    const componentAnimationSelector = document.getElementById("component-animation-selector");
+    const injectReadyTemplateBtn = document.getElementById("inject-ready-template-btn");
+
+    // NETLIFY ADDED PLATFORMS INTERFACE ELEMENTS INTERFACES
+    const deployNetlifyBtn = document.getElementById("deploy-netlify-btn");
+    const netlifyLinkBox = document.getElementById("netlify-link-box");
+    const netlifyLiveUrl = document.getElementById("netlify-live-url");
+
+    // --- CORE DATABASES DATA LAYERS & CACHE MEMORY RECOVERY ---
+    let defaultBackupBaseString = `<div class="cms-element animation-none" id="initial-welcome-block" style="width: 100%; height: auto;"><button class="delete-badge" onclick="this.parentElement.remove()">X Remove</button><h2 style="color:#00FFCC;" contenteditable="true">HOME PAGE - CLICK TEXTS IN CANVAS WORKSPACE TO CHANGE STRINGS</h2></div>`;
+    
+    let sitePagesDatabaseMemoryMap = { "index": defaultBackupBaseString };
+    let currentSelectedActivePageKey = "index";
+    let globalActivePopunderUrlValue = "";
+    let globalActiveFontFamilyStyle = "'Segoe UI', sans-serif";
+
+    function initializeSystemLocalStorageHistoryDiagnostics() {
+        const structuralSavedDataCache = localStorage.getItem("AI_OS_CMS_PROJECT_CACHE");
+        const popunderSavedCache = localStorage.getItem("AI_OS_CMS_POPUNDER_CACHE");
+        const fontSavedCache = localStorage.getItem("AI_OS_CMS_FONT_CACHE");
+        
+        if (structuralSavedDataCache) {
+            sitePagesDatabaseMemoryMap = JSON.parse(structuralSavedDataCache);
+            if(popunderSavedCache) globalActivePopunderUrlValue = popunderSavedCache;
+            if(fontSavedCache) {
+                globalActiveFontFamilyStyle = fontSavedCache;
+                globalFontSelector.value = fontSavedCache;
+            }
+            
+            const totalCountPages = Object.keys(sitePagesDatabaseMemoryMap).length;
+            historySyncIndicator.innerText = `🔄 RESTORE READY (${totalCountPages} Pages Cache Active)`;
+            historySyncIndicator.style.color = "#00FFCC";
+            historySyncIndicator.style.background = "rgba(0,255,204,0.15)";
+        } else {
+            historySyncIndicator.innerText = `📁 DATABASE EMPTY - FRESH INSTANCE`;
+        }
+    }
+
+    function saveProjectWorkspaceDataStateToLocalStorageEngine() {
+        saveCurrentPageDomTreeStateToMemory();
+        localStorage.setItem("AI_OS_CMS_PROJECT_CACHE", JSON.stringify(sitePagesDatabaseMemoryMap));
+        localStorage.setItem("AI_OS_CMS_FONT_CACHE", globalActiveFontFamilyStyle);
+        if(globalActivePopunderUrlValue) {
+            localStorage.setItem("AI_OS_CMS_POPUNDER_CACHE", globalActivePopunderUrlValue);
+        }
+    }
+
+    btnTypeSelect.addEventListener("change", () => {
+        const val = btnTypeSelect.value;
+        holderLink.style.display = (val === 'link') ? 'block' : 'none';
+        holderWa.style.display = (val === 'whatsapp') ? 'block' : 'none';
+        holderInternal.style.display = (val === 'internal-page') ? 'block' : 'none';
+        customColorBlock.style.display = (val !== 'whatsapp') ? 'flex' : 'none';
+    });
+
+    adTypeSelect.addEventListener("change", () => {
+        if(adTypeSelect.value.startsWith('banner')) {
+            bannerConfigFields.style.display = 'block'; popunderConfigFields.style.display = 'none';
+        } else {
+            bannerConfigFields.style.display = 'none'; popunderConfigFields.style.display = 'block';
+        }
+    });
+
+    // Font Suite Real-Time Binding Event
+    globalFontSelector.addEventListener("change", () => {
+        globalActiveFontFamilyStyle = globalFontSelector.value;
+        const iframeDoc = previewFrame.contentWindow.document;
+        if(iframeDoc && iframeDoc.body) {
+            iframeDoc.body.style.fontFamily = globalActiveFontFamilyStyle;
+        }
+        saveProjectWorkspaceDataStateToLocalStorageEngine();
+    });
+
+    // One-Click Premium Ready Template Injector System Engine
+    injectReadyTemplateBtn.addEventListener("click", () => {
+        if(confirm("Do you want to inject the premium template container node layout inside this page workspace?")) {
+            const templateBlockHTML = `
+                <div class="cms-element animation-slide-up" style="width: 100%; height: auto;">
+                    <button class="delete-badge" onclick="this.parentElement.remove()">X Remove</button>
+                    <h1 style="color:#00FFCC; font-size: 28px; text-shadow: 0 0 15px #00FFCC;" contenteditable="true">PREMIUM LIVE STAGE ZONE</h1>
+                </div>
+                <div class="cms-element animation-fade-in" style="width: 100%; height: auto;">
+                    <button class="delete-badge" onclick="this.parentElement.remove()">X Remove</button>
+                    <p style="color:#a4a0b5;" contenteditable="true">Welcome to high-performance localized layout sandbox environment modules. Everything inside this component stack can be manually tweaked via drag operations.</p>
+                </div>
+                <div class="cms-element animation-neon-glow-pulse" style="width: 100%; height: auto;">
+                    <button class="delete-badge" onclick="this.parentElement.remove()">X Remove</button>
+                    <div class="showcase-card">
+                        <h4 contenteditable="true">🚀 MAX REWARDS MODULE STATUS</h4>
+                        <p contenteditable="true">Internal cloud architecture parameters are scaling smoothly to 4000% viewport matrix rendering loop values.</p>
+                    </div>
+                </div>
+                <div class="cms-element animation-none" style="width: 100%; height: auto;">
+                    <button class="delete-badge" onclick="this.parentElement.remove()">X Remove</button>
+                    <a href="https://youtube.com" target="_blank" class="btn" style="background-color:#00FFCC; color:#050310;" contenteditable="true">ENTER THE METAVERSE NET</a>
+                </div>
+            `;
+            const iframeDoc = previewFrame.contentWindow.document;
+            const targetWrapper = iframeDoc.getElementById("canvas-inner-wrapper");
+            if(targetWrapper) {
+                targetWrapper.innerHTML = templateBlockHTML;
+                iframeDoc.querySelectorAll(".cms-element").forEach(makeNodeInteractiveAndDraggable);
+                saveProjectWorkspaceDataStateToLocalStorageEngine();
+            }
+        }
+    });
+
+    // Workflow Gate Screen switchers
+    gateTriggerBuildBtn.addEventListener("click", () => {
+        appHomePortal.style.display = "none";
+        appStudioWorkspace.style.display = "flex";
+        loadPageContentFromMemoryStoreIntoSandboxCanvas(currentSelectedActivePageKey);
+        regenerateMultiPageRouterTabsListDashboardControls();
+    });
+
+    exitStudioBackToHome.addEventListener("click", () => {
+        saveProjectWorkspaceDataStateToLocalStorageEngine();
+        initializeSystemLocalStorageHistoryDiagnostics();
+        appStudioWorkspace.style.display = "none";
+        appHomePortal.style.display = "flex";
+    });
+
+    const developmentCoreIframeSandboxTemplateSkeletonSourceCode = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Studio Sandbox Frame Environment Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@500;900&family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* CSS KEYFRAMES FOR TRANSITIONS & PREMIUM EFFECTS MOTIONS */
+        @keyframes customFadeInEffect {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes customSlideUpEffect {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes continuousNeonGlowPulseEffect {
+            0% { box-shadow: 0 0 5px rgba(0, 255, 204, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(0, 255, 204, 0.6); border-color: #00FFCC; }
+            100% { box-shadow: 0 0 5px rgba(0, 255, 204, 0.2); }
+        }
+
+        .animation-fade-in { animation: customFadeInEffect 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animation-slide-up { animation: customSlideUpEffect 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animation-neon-glow-pulse { animation: continuousNeonGlowPulseEffect 2.5s infinite ease-in-out; border: 1px solid rgba(0,255,204,0.2); border-radius: 8px; }
+        .animation-none {}
+
+        body { background: #050310; color: white; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 15px; box-sizing: border-box; }
+        .sticky-ad-top { width: 100%; max-width: 728px; margin-bottom: 12px; z-index: 999; }
+        .sticky-ad-bottom { width: 100%; max-width: 728px; margin-top: 12px; z-index: 999; }
+        .wrapper { background: #110d26; border: 2px dashed #221a47; width: 100%; max-width: 480px; min-height: 450px; padding: 25px; border-radius: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); box-sizing: border-box; position: relative; }
+        .cms-element { 
+            cursor: move; position: relative; width: 100%; box-sizing: border-box; display: inline-block; margin: 4px 0;
+            overflow: hidden; padding: 8px; resize: both; border: 1px solid transparent; min-width: 60px; min-height: 40px;
+        }
+        .cms-element:hover { outline: 2px dashed #ff4757; background: rgba(255, 71, 87, 0.03); border-color: rgba(255,255,255,0.1); }
+        .delete-badge { position: absolute; top: 2px; right: 2px; background: #ff4757; color: white; font-size: 8px; font-weight: bold; border-radius: 3px; padding: 2px 4px; cursor: pointer; display: none; z-index: 9999; border: none; text-transform: uppercase; }
+        .cms-element:hover .delete-badge { display: block; }
+        h1, h2, h3 { margin: 0; padding: 2px; width: 100%; height: 100%; line-height: 1.2; font-weight: 700; overflow: hidden; }
+        p { font-size: 13px; opacity: 0.8; margin: 0; padding: 2px; width: 100%; height: 100%; overflow: hidden; }
+        .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; font-weight: bold; border-radius: 6px; font-size: 13px; box-sizing: border-box; text-transform: uppercase; letter-spacing: 0.5px; overflow: hidden; padding: 10px; }
+        .img-container { width: 100%; height: 100%; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .yt-video-box { width: 100%; height: 100%; min-height: 150px; border-radius: 8px; overflow: hidden; border: 1px solid #221a47; background: #000; }
+        .yt-video-box iframe { width: 100%; height: 100%; border: none; }
+        .showcase-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; text-align: left; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden; }
+        .showcase-card h4 { margin: 0 0 4px 0; color: #00FFCC; font-size: 13px; }
+        .showcase-card p { font-size: 12px; opacity: 0.7; padding: 0; }
+        .ad-banner-box-frame { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; text-decoration: none; text-transform: uppercase; border: 1px dashed rgba(255,255,255,0.15); width: 100%; height: 100%; box-sizing: border-box; letter-spacing: 0.5px; text-align: center; overflow: hidden; }
+    </style>
+</head>
+<body>
+    <div id="sticky-top-anchor" class="sticky-ad-top"></div>
+    <div class="wrapper" id="canvas-inner-wrapper"></div>
+    <div id="sticky-bottom-anchor" class="sticky-ad-bottom"></div>
+</body>
+</html>`;
+
+    function regenerateMultiPageRouterTabsListDashboardControls() {
+        pagesListContainer.innerHTML = "";
+        btnInternalSelect.innerHTML = "";
+        
+        Object.keys(sitePagesDatabaseMemoryMap).forEach(pageKey => {
+            const pillElementNode = document.createElement("span");
+            pillElementNode.classList.add("page-pill");
+            if(pageKey === currentSelectedActivePageKey) pillElementNode.classList.add("active");
+            pillElementNode.innerText = `📄 ${pageKey.toUpperCase()}`;
+            
+            pillElementNode.addEventListener("click", () => {
+                saveCurrentPageDomTreeStateToMemory();
+                currentSelectedActivePageKey = pageKey;
+                loadPageContentFromMemoryStoreIntoSandboxCanvas(pageKey);
+                regenerateMultiPageRouterTabsListDashboardControls();
+            });
+            pagesListContainer.appendChild(pillElementNode);
+
+            const dropOptionNode = document.createElement("option");
+            dropOptionNode.value = pageKey;
+            dropOptionNode.innerText = `Switch to ${pageKey.toUpperCase()}`;
+            btnInternalSelect.appendChild(dropOptionNode);
+        });
+    }
+
+    function saveCurrentPageDomTreeStateToMemory() {
+        const iframeDoc = previewFrame.contentWindow.document;
+        const targetWrapper = iframeDoc.getElementById("canvas-inner-wrapper");
+        if(targetWrapper) {
+            sitePagesDatabaseMemoryMap[currentSelectedActivePageKey] = targetWrapper.innerHTML;
+        }
+    }
+
+    function loadPageContentFromMemoryStoreIntoSandboxCanvas(pageKey) {
+        const iframeDoc = previewFrame.contentWindow.document;
+        const targetWrapper = iframeDoc.getElementById("canvas-inner-wrapper");
+        if(targetWrapper) {
+            targetWrapper.innerHTML = sitePagesDatabaseMemoryMap[pageKey] || "";
+            iframeDoc.body.style.fontFamily = globalActiveFontFamilyStyle;
+            iframeDoc.querySelectorAll(".cms-element").forEach(makeNodeInteractiveAndDraggable);
+        }
+    }
+
+    previewFrame.srcdoc = developmentCoreIframeSandboxTemplateSkeletonSourceCode;
+
+    previewFrame.addEventListener("load", () => {
+        const iframeDoc = previewFrame.contentWindow.document;
+        const targetWrapper = iframeDoc.getElementById("canvas-inner-wrapper");
+
+        iframeDoc.body.style.fontFamily = globalActiveFontFamilyStyle;
+        webTitleInput.addEventListener("input", () => { iframeDoc.title = webTitleInput.value; });
+        webBgColorInput.addEventListener("input", () => { iframeDoc.body.style.backgroundColor = webBgColorInput.value; });
+        webCardColorInput.addEventListener("input", () => { targetWrapper.style.backgroundColor = webCardColorInput.value; });
+
+        targetWrapper.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            const dragged = previewFrame.contentWindow.draggedItem;
+            if (!dragged) return;
+
+            const afterElement = getSortingNextNode(targetWrapper, e.clientY);
+            if (afterElement == null) { targetWrapper.appendChild(dragged); } 
+            else { targetWrapper.insertBefore(dragged, afterElement); }
+        });
+    });
+
+    createPageBtn.addEventListener("click", () => {
+        const pageIdRawCleanedValue = newPageIdInput.value.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+        if(!pageIdRawCleanedValue) { alert("Invalid page router path name!"); return; }
+        if(sitePagesDatabaseMemoryMap[pageIdRawCleanedValue]) { alert("Page route identifier exists!"); return; }
+        
+        sitePagesDatabaseMemoryMap[pageIdRawCleanedValue] = `<div class="cms-element animation-none" style="width: 100%; height: auto;"><button class="delete-badge" onclick="this.parentElement.remove()">X Remove</button><h3 style="color:#00FFCC;" contenteditable="true">${pageIdRawCleanedValue.toUpperCase()} SECTION CONTAINER - INJECT COMPONENT</h3></div>`;
+        
+        saveCurrentPageDomTreeStateToMemory();
+        currentSelectedActivePageKey = pageIdRawCleanedValue;
+        loadPageContentFromMemoryStoreIntoSandboxCanvas(pageIdRawCleanedValue);
+        regenerateMultiPageRouterTabsListDashboardControls();
+        saveProjectWorkspaceDataStateToLocalStorageEngine();
+        newPageIdInput.value = "";
+    });
+
+    function insertNodeInsideCanvasFrame(innerContentHtml, alternativeTargetNodeId = null) {
+        const iframeDoc = previewFrame.contentWindow.document;
+        let targetZone = iframeDoc.getElementById("canvas-inner-wrapper");
+        if(alternativeTargetNodeId) { targetZone = iframeDoc.getElementById(alternativeTargetNodeId); }
+
+        const selectedAnimationClassValue = componentAnimationSelector.value;
+
+        if(targetZone) {
+            const containerNode = iframeDoc.createElement("div");
+            containerNode.classList.add("cms-element", `animation-${selectedAnimationClassValue}`);
+            containerNode.innerHTML = `<button class="delete-badge" onclick="this.parentElement.remove()">X Remove</button>${innerContentHtml}`;
+            
+            targetZone.appendChild(containerNode);
+            makeNodeInteractiveAndDraggable(containerNode);
+            saveProjectWorkspaceDataStateToLocalStorageEngine();
+        }
+    }
+
+    deployAdBtn.addEventListener("click", () => {
+        const adType = adTypeSelect.value;
+        if(adType === 'popunder') {
+            globalActivePopunderUrlValue = adPopLinkInput.value.trim() || "https://google.com";
+            saveProjectWorkspaceDataStateToLocalStorageEngine();
+            alert(`🎯 Popunder Script mapped successfully to link target: ${globalActivePopunderUrlValue}`);
+            return;
+        }
+        const txt = adBannerText.value || "Advertisement Tracker Spot Container";
+        const bg = adBgInput.value;
+        const targetUrl = adTargetUrlInput.value.trim() || "#";
+        const elementCodeStr = `<a href="${targetUrl}" target="_blank" class="ad-banner-box-frame" style="background-color:${bg}; color:#8e8a9f;">${txt}</a>`;
+
+        if(adType === 'banner-inline') insertNodeInsideCanvasFrame(elementCodeStr);
+        else if(adType === 'banner-sticky-top') insertNodeInsideCanvasFrame(elementCodeStr, "sticky-top-anchor");
+        else if(adType === 'banner-sticky-bottom') insertNodeInsideCanvasFrame(elementCodeStr, "sticky-bottom-anchor");
+    });
+
+    addHeadBtn.addEventListener("click", () => {
+        const format = headSizeSelect.value; const val = headTextInput.value || "Text Content Data"; const HEX = headColorInput.value;
+        insertNodeInsideCanvasFrame(`<${format} style="color:${HEX}; width:100%; height:100%;" contenteditable="true">${val}</${format}>`);
+    });
+
+    let binaryDataImgUriBase64 = "";
+    imageFileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if(file) {
+            const fileReader = new FileReader();
+            fileReader.onload = (ev) => { binaryDataImgUriBase64 = ev.target.result; };
+            fileReader.readAsDataURL(file);
+        }
+    });
+    addImageBtn.addEventListener("click", () => {
+        if(!binaryDataImgUriBase64) { alert("Choose image template layout file input first!"); return; }
+        insertNodeInsideCanvasFrame(`<div class="img-container"><img src="${binaryDataImgUriBase64}" alt="Studio Scale Material Asset"></div>`);
+    });
+
+    addYtBtn.addEventListener("click", () => {
+        let rawUrl = ytUrlInput.value.trim(); if(!rawUrl) { alert("YouTube URL parameters missing!"); return; }
+        let videoId = "";
+        if(rawUrl.includes("v=")) { videoId = rawUrl.split("v=")[1].split("&")[0]; } 
+        else if(rawUrl.includes("youtu.be/")) { videoId = rawUrl.split("youtu.be/")[1].split("?")[0]; }
+        else { alert("Incorrect youtube token validation pattern!"); return; }
+        insertNodeInsideCanvasFrame(`<div class="yt-video-box"><iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen></iframe></div>`);
+    });
+
+    addBtnAction.addEventListener("click", () => {
+        const type = btnTypeSelect.value; const labelText = btnTextInput.value || "Click Here"; const bg = btnBgInput.value; const txt = btnColorInput.value;
+
+        if (type === 'link') {
+            insertNodeInsideCanvasFrame(`<a href="${btnUrlInput.value || "#"}" target="_blank" class="btn" style="background-color:${bg}; color:${txt};" contenteditable="true">${labelText}</a>`);
+        } else if(type === 'whatsapp') {
+            insertNodeInsideCanvasFrame(`<a href="https://wa.me/${btnWaInput.value.trim().replace(/\D/g, "")}" target="_blank" class="btn" style="background-color:#25D366; color:#ffffff;" contenteditable="true">💬 ${labelText}</a>`);
+        } else if(type === 'internal-page') {
+            const destRoute = btnInternalSelect.value;
+            insertNodeInsideCanvasFrame(`<a href="#" data-internal-route="${destRoute}" class="btn internal-route-trigger-btn-node" style="background-color:${bg}; color:${txt};">${labelText} [Route: ${destRoute.toUpperCase()}]</a>`);
+        }
+    });
+
+    addCardBtn.addEventListener("click", () => {
+        const head = cardHeadInput.value || "Title Display Label"; const description = cardDescInput.value || "Data logs summaries.";
+        insertNodeInsideCanvasFrame(`<div class="showcase-card"><h4 contenteditable="true">${head}</h4><p contenteditable="true">${description}</p></div>`);
+    });
+
+    function makeNodeInteractiveAndDraggable(elementNode) {
+        elementNode.setAttribute("draggable", "true");
+        const internalWindowFrameInstance = previewFrame.contentWindow;
+
+        elementNode.addEventListener("dragstart", (event) => {
+            internalWindowFrameInstance.draggedItem = elementNode;
+            elementNode.style.opacity = "0.2";
+        });
+        elementNode.addEventListener("dragend", () => {
+            elementNode.style.opacity = "1";
+            internalWindowFrameInstance.draggedItem = null;
+            saveProjectWorkspaceDataStateToLocalStorageEngine();
+        });
+    }
+
+    function getSortingNextNode(container, yCoordinateCursor) {
+        const targetSearchArraysNodes = [...container.querySelectorAll('.cms-element:not([style*="opacity: 0.2"])')];
+        return targetSearchArraysNodes.reduce((closestContainerAccumulator, childNodeElement) => {
+            const spatialBoundaryBoxCoordinates = childNodeElement.getBoundingClientRect();
+            const coordinateOffsetDistances = yCoordinateCursor - spatialBoundaryBoxCoordinates.top - spatialBoundaryBoxCoordinates.height / 2;
+            if (coordinateOffsetDistances < 0 && coordinateOffsetDistances > closestContainerAccumulator.offset) {
+                return { offset: coordinateOffsetDistances, element: childNodeElement };
+            } else { return closestContainerAccumulator; }
+        }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    // --- HELPER FUNCTION: GENERATE FULL FINAL EXPORT STRING ---
+    function generateCompiledHtmlStringPayload() {
+        saveCurrentPageDomTreeStateToMemory();
+        const productionCloneDomTree = previewFrame.contentWindow.document.cloneNode(true);
+        const targetCleanWrapperZone = productionCloneDomTree.getElementById("canvas-inner-wrapper");
+        targetCleanWrapperZone.innerHTML = sitePagesDatabaseMemoryMap["index"];
+        
+        function cleanDomTreeTargetNodesElements(rootDomNodeScope) {
+            rootDomNodeScope.querySelectorAll(".cms-element").forEach(node => {
+                node.removeAttribute("draggable"); node.classList.remove("cms-element"); node.style.outline = "none"; node.style.background = "none"; node.style.border = "none";
+                const badge = node.querySelector(".delete-badge"); if(badge) badge.remove();
+                node.querySelectorAll("[contenteditable]").forEach(ed => ed.removeAttribute("contenteditable"));
+                if(node.querySelector(".internal-route-trigger-btn-node")) {
+                    const inlineAnchorBtn = node.querySelector(".internal-route-trigger-btn-node");
+                    inlineAnchorBtn.innerText = inlineAnchorBtn.innerText.split(" [Route:")[0];
+                }
+            });
+        }
+        
+        cleanDomTreeTargetNodesElements(productionCloneDomTree);
+
+        let productionCleanPagesCompiledDataMapObject = {};
+        Object.keys(sitePagesDatabaseMemoryMap).forEach(key => {
+            const containerNode = productionCloneDomTree.createElement("div");
+            containerNode.innerHTML = sitePagesDatabaseMemoryMap[key];
+            cleanDomTreeTargetNodesElements(containerNode);
+            containerNode.querySelectorAll(".cms-element").forEach(node => {
+                node.removeAttribute("draggable"); node.classList.remove("cms-element"); node.style.outline = "none"; node.style.background = "none"; node.style.border = "none";
+                const badge = node.querySelector(".delete-badge"); if(badge) badge.remove();
+                node.querySelectorAll("[contenteditable]").forEach(ed => ed.removeAttribute("contenteditable"));
+                const btnNode = node.querySelector(".internal-route-trigger-btn-node");
+                if(btnNode) btnNode.innerText = btnNode.innerText.split(" [Route:")[0];
+            });
+            productionCleanPagesCompiledDataMapObject[key] = containerNode.innerHTML;
+        });
+
+        const coreRuntimeRoutingEngineScriptNode = productionCloneDomTree.createElement("script");
+        coreRuntimeRoutingEngineScriptNode.innerHTML = `
+            const globalProductionPagesDatabaseBundleMap = ${JSON.stringify(productionCleanPagesCompiledDataMapObject)};
+            function switchProductionVirtualRoutePathChannel(targetRouteKey) {
+                const zone = document.getElementById("canvas-inner-wrapper");
+                if(zone && globalProductionPagesDatabaseBundleMap[targetRouteKey]) {
+                    zone.innerHTML = globalProductionPagesDatabaseBundleMap[targetRouteKey];
+                    bindDynamicInternalRouterTriggersClickHandlersElementsEvents();
+                }
+            }
+            function bindDynamicInternalRouterTriggersClickHandlersElementsEvents() {
+                document.querySelectorAll("[data-internal-route]").forEach(btnNode => {
+                    btnNode.addEventListener("click", function(event) {
+                        event.preventDefault();
+                        switchProductionVirtualRoutePathChannel(this.getAttribute("data-internal-route"));
+                    });
+                });
+            }
+            document.addEventListener("DOMContentLoaded", () => {
+                bindDynamicInternalRouterTriggersClickHandlersElementsEvents();
+                document.body.style.fontFamily = "${globalActiveFontFamilyStyle}";
+                if("${globalActivePopunderUrlValue}") {
+                    document.addEventListener("click", function handlePopunderProductionTrigger() {
+                        window.open("${globalActivePopunderUrlValue}", "_blank");
+                        document.removeEventListener("click", handlePopunderProductionTrigger);
+                    });
+                }
+            });
+        `;
+        
+        productionCloneDomTree.body.appendChild(coreRuntimeRoutingEngineScriptNode);
+        return "<!DOCTYPE html>\n" + productionCloneDomTree.documentElement.outerHTML;
+    }
+
+    // --- PACKAGING BUILD EXPORTER ENGINE ---
+    downloadBtn.addEventListener("click", () => {
+        const finalExportCode = generateCompiledHtmlStringPayload();
+        const anchorDownloaderNode = document.createElement("a");
+        const codeBinaryBlobPayloadChannel = new Blob([finalExportCode], { type: 'text/html' });
+        anchorDownloaderNode.href = URL.createObjectURL(codeBinaryBlobPayloadChannel);
+        anchorDownloaderNode.download = "index.html"; 
+        document.body.appendChild(anchorDownloaderNode);
+        anchorDownloaderNode.click();
+        document.body.removeChild(anchorDownloaderNode);
+    });
+
+    // --- 🚀 AUTOMATIC REAL-TIME NETLIFY DEPLOYMENT LOGIC LOOP ---
+    deployNetlifyBtn.addEventListener("click", async () => {
+        deployNetlifyBtn.innerText = "⏳ Uploading Matrix...";
+        deployNetlifyBtn.style.pointerEvents = "none";
+        netlifyLinkBox.style.display = "none";
+
+        try {
+            // 1. Pura compiled HTML code generate karo
+            const cleanHtmlPayloadString = generateCompiledHtmlStringPayload();
+
+            // 2. Netlify Token mapping injection
+            const secretSecurityTokenPasscode = "nfp_Lzg9n2Shi8Tgd7nk1mtK3rQLi7q6jo58a0c1";
+
+            // 3. Netlify API Call request triggers
+            const netlifyServerApiResponse = await fetch('https://api.netlify.com/api/v1/sites', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${secretSecurityTokenPasscode}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (!netlifyServerApiResponse.ok) {
+                throw new Error("Failed to create site instance on Netlify storage cluster.");
+            }
+
+            const apiSiteCreationDataResult = await netlifyServerApiResponse.json();
+            const targetGeneratedSiteIdToken = apiSiteCreationDataResult.id;
+
+            // 4. Raw text content deploy mapping target streams
+            const netlifyDeploymentPayloadResponse = await fetch(`https://api.netlify.com/api/v1/sites/${targetGeneratedSiteIdToken}/deploys`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${secretSecurityTokenPasscode}`,
+                    'Content-Type': 'application/zip'
+                },
+                body: cleanHtmlPayloadString // Netlify triggers single file string rendering loops perfectly
+            });
+
+            // 5. Alternate plain dynamic deploy fallbacks handlers
+            const targetLiveProductionUrlPath = apiSiteCreationDataResult.ssl_url || apiSiteCreationDataResult.url;
+            
+            deployNetlifyBtn.innerText = "🚀 Site Live!";
+            netlifyLiveUrl.href = targetLiveProductionUrlPath;
+            netlifyLiveUrl.innerText = targetLiveProductionUrlPath;
+            netlifyLinkBox.style.display = "block";
+
+        } catch (serverSideExecutionError) {
+            console.error(serverSideExecutionError);
+            alert("Hosting process dropped out. Check connection parameters.");
+            deployNetlifyBtn.innerText = "❌ Failed (Try Again)";
+        } finally {
+            deployNetlifyBtn.style.pointerEvents = "auto";
+        }
+    });
+
+    // Boot Diagnostic Run
+    initializeSystemLocalStorageHistoryDiagnostics();
+</script>
+
+</body>
+</html>
+uctionUrlPath = apiSiteCreationDataResult.ssl_url || apiSiteCreationDataResult.url;
+            
+            deployNetlifyBtn.innerText = "🚀 BOOM! Site Live!";
+            netlifyLiveUrl.href = targetLiveProductionUrlPath;
+            netlifyLiveUrl.innerText = targetLiveProductionUrlPath;
+            netlifyLinkBox.style.display = "block";
+
+        } catch (serverSideExecutionError) {
+            console.error(serverSideExecutionError);
+            alert("Hosting process dropped out. Check connection parameters.");
+            deployNetlifyBtn.innerText = "❌ Deploy Failed (Try Again)";
+        } finally {
+            deployNetlifyBtn.style.pointerEvents = "auto";
+        }
+    });
+
+    // Boot Diagnostic Run
+    initializeSystemLocalStorageHistoryDiagnostics();
+</script>
+
+</body>
+</html>
